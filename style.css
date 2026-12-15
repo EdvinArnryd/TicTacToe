@@ -4,3 +4,46 @@ body{
     justify-content: center;
     align-items: center;
 }
+
+::selection{
+    background-color: rgba(255, 255, 255, 0);
+}
+
+.container{
+    display: grid;
+    width: 800px;
+    height: 800px;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    background-color: aquamarine;
+    gap: 10px;
+    padding: 10px;
+}
+
+.container div{
+    background-color: rgb(52, 182, 139);
+    text-align: center;
+    text-justify: center;
+    font-size: 13.5rem;
+
+    transition-duration: 0.4s;
+
+
+
+    /* Disables marking of text */
+    -webkit-touch-callout: none; /* iOS Safari */
+    -webkit-user-select: none; /* Safari */
+     -khtml-user-select: none; /* Konqueror HTML */
+       -moz-user-select: none; /* Old versions of Firefox */
+        -ms-user-select: none; /* Internet Explorer/Edge */
+            user-select: none; /* Non-prefixed version, currently
+                                  supported by Chrome, Edge, Opera and Firefox */
+}
+
+.container div:hover{
+    background-color: rgb(34, 119, 91);
+}
+
+.container div:active{
+    background-color: rgb(16, 54, 42);
+}
