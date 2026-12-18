@@ -1,14 +1,16 @@
 
 // Create a board
 let boardArr = [
-    "","","x",
-    "","x","",
-    "x","",""
+    "","","",
+    "","","",
+    "","",""
 ];
 
-let player1Symbol = "x";
+let playerXSymbol = "x";
 
-let player2Symbol = "o";
+let playerOSymbol = "o";
+
+let player
 
 let winningcombinations = [
     [0,1,2],
@@ -21,8 +23,7 @@ let winningcombinations = [
     [2,4,6],
 ];
 
-
-function checkWinner()
+function checkWinner(playerSymbol)
 {
     for (let i = 0; i < winningcombinations.length; i++)
     {
@@ -30,7 +31,9 @@ function checkWinner()
         for (let j = 0; j < 3; j++)
         {
             let currentVal = winningcombinations[i][j];
-            if(boardArr[currentVal] === "x")
+            
+            // playerSymbol has to be either x or o
+            if(boardArr[currentVal] === playerSymbol)
             {
                 currentCheckIncrement++;
             }
@@ -47,10 +50,17 @@ function checkWinner()
             }
         }
     }
-
-    console.log("Next turn.");
 }
 
+// Since our board is a 1D-Array we just need one input
+function placeSymbolOnBoard(playerSymbol, index)
+{
+    boardArr[index] = playerSymbol;
+
+    checkWinner("x");
+
+    console.log(boardArr);
+}
 
 // Create logic of each player's turn
 
