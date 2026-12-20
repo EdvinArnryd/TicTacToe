@@ -1,4 +1,4 @@
-
+const container = document.querySelector(".container");
 // Create a board
 let boardArr = [
     " "," "," ",
@@ -95,3 +95,16 @@ function StartGame()
 }
 
 StartGame();
+
+
+function InstantiateTiles()
+{
+    for(let i = 0; i < boardArr.length; i++)
+    {
+        let tile = document.createElement("div");
+
+        container.append(tile);
+    }
+}
+
+InstantiateTiles();
