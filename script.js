@@ -1,4 +1,6 @@
 const container = document.querySelector(".container");
+const gameState = document.querySelector(".gameState");
+
 // Create a board
 let boardArr = [
     " "," "," ",
@@ -6,9 +8,9 @@ let boardArr = [
     " "," "," "
 ];
 
-let playerX = "x";
+let playerX = "X";
 
-let playerO = "o";
+let playerO = "O";
 
 let currentPlayer = playerX;
 
@@ -45,6 +47,7 @@ function checkWinner()
             if(currentCheckIncrement >=3)
             {
                 console.log("X Wins!");
+                gameState.textContent = currentPlayer + " Wins!";
                 console.log("Finished with combination: " + (i+1));
                 return;
             }
@@ -56,12 +59,10 @@ function ChangePlayer()
 {
     let newPlayer = currentPlayer===playerX ? playerO : playerX;
     currentPlayer = newPlayer;
-
-    console.log(currentPlayer + "'s turn.");
 }
 
 // Since our board is a 1D-Array we just need one input
-function placeSymbolOnBoard(index)
+function placeSymbol(index)
 {
     boardArr[index] = currentPlayer;
 
@@ -84,6 +85,7 @@ function DrawBoard()
     }
 }
 
+/*
 function StartGame()
 {
     console.log("!-------------------!")
@@ -95,13 +97,28 @@ function StartGame()
 }
 
 StartGame();
-
+*/
 
 function InstantiateTiles()
 {
     for(let i = 0; i < boardArr.length; i++)
     {
         let tile = document.createElement("div");
+
+        tile.className = i;
+
+        tile.addEventListener("click", () => {
+            if(tile.textContent !== "")
+            {
+                return;
+            }
+            else
+            {
+                tile.textContent = currentPlayer;
+                boardArr[Number(tile.className)] = currentPlayer;
+                placeSymbol();
+            }
+        })
 
         container.append(tile);
     }
