@@ -37,7 +37,7 @@ h1{
     background-color: aquamarine;
     gap: 10px;
     padding: 10px;
-    margin-top: 20px;
+    margin-top: 10px;
 }
 
 .container div{
@@ -66,4 +66,14 @@ h1{
 
 .container div:active{
     background-color: rgb(16, 54, 42);
+}
+
+.reset {
+    margin: 10px;
+    padding: 10px;
+    background-color: black;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    font-family:'Times New Roman', Times, serif;
 }

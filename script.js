@@ -58,6 +58,9 @@ function ChangePlayer()
 {
     let newPlayer = currentPlayer === playerX ? playerO : playerX;
     currentPlayer = newPlayer;
+
+
+    gameState.textContent = currentPlayer + "'s turn";
 }
 
 // Since our board is a 1D-Array we just need one input
@@ -65,8 +68,8 @@ function placeSymbol(index)
 {
     boardArr[index] = currentPlayer;
 
-    checkWinner();
     ChangePlayer();
+    checkWinner();
 }
 
 function InstantiateTiles()
@@ -96,6 +99,17 @@ function InstantiateTiles()
 function ResetBoard()
 {
     boardArr.fill(" ");
+
+    const allTiles = container.getElementsByTagName("*");
+
+    for(let i = 0; i < allTiles.length; i++)
+    {
+        allTiles[i].textContent = "";
+    }
+
+    gameState.textContent = "Game was reset";
 }
+
+resetButton.addEventListener("click", ResetBoard);
 
 InstantiateTiles();
