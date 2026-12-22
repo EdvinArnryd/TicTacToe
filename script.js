@@ -1,5 +1,6 @@
 const container = document.querySelector(".container");
 const gameState = document.querySelector(".gameState");
+const resetButton = document.querySelector(".reset");
 
 // Create a board
 let boardArr = [
@@ -46,9 +47,7 @@ function checkWinner()
     
             if(currentCheckIncrement >=3)
             {
-                console.log("X Wins!");
                 gameState.textContent = currentPlayer + " Wins!";
-                console.log("Finished with combination: " + (i+1));
                 return;
             }
         }
@@ -57,7 +56,7 @@ function checkWinner()
 
 function ChangePlayer()
 {
-    let newPlayer = currentPlayer===playerX ? playerO : playerX;
+    let newPlayer = currentPlayer === playerX ? playerO : playerX;
     currentPlayer = newPlayer;
 }
 
@@ -66,38 +65,9 @@ function placeSymbol(index)
 {
     boardArr[index] = currentPlayer;
 
-    DrawBoard();
     checkWinner();
     ChangePlayer();
 }
-
-// Create logic of each player's turn
-
-// Create logic to check when a player wins or there is a tie
-
-function DrawBoard()
-{
-    console.log("Drawing the Board");
-
-    for(let i = 0; i < 9; i+=3)
-    {
-        console.log(boardArr[0+i] + "|" + boardArr[1+i] + "|" + boardArr[2+i]);
-    }
-}
-
-/*
-function StartGame()
-{
-    console.log("!-------------------!")
-    console.log("!--- GAME STARTS ---!")
-    console.log("!-------------------!")
-    console.log("Use the 'placeSymbolOnBoard()' function to play.")
-    console.log("Player " + currentPlayer + " starts.");
-    DrawBoard();
-}
-
-StartGame();
-*/
 
 function InstantiateTiles()
 {
@@ -115,13 +85,17 @@ function InstantiateTiles()
             else
             {
                 tile.textContent = currentPlayer;
-                boardArr[Number(tile.className)] = currentPlayer;
-                placeSymbol();
+                placeSymbol(Number(tile.className));
             }
         })
 
         container.append(tile);
     }
+}
+
+function ResetBoard()
+{
+    boardArr.fill(" ");
 }
 
 InstantiateTiles();
